@@ -109,7 +109,7 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
           </ul>
         </nav>
         <div data-menu-item className="relative mt-auto px-10 pb-10 pt-12">
-          <SmoothLink href="/#free-consultation" className="btn bg-rose text-ink">
+          <SmoothLink href="/free-consultation" className="btn bg-rose text-ink">
             {t.ui.bookFree}
           </SmoothLink>
           <p className="mt-8 text-[14px] leading-5 text-mist/80">{t.ui.appSoon}</p>

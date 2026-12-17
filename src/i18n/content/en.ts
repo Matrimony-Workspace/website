@@ -17,10 +17,10 @@ const en = {
 
   menu: [
     { href: "/", label: "Home" },
-    { href: "/#free-consultation", label: "Free Consultation" },
-    { href: "/#personality-quiz", label: "Personality Quiz" },
-    { href: "/#workshops", label: "Workshops" },
-    { href: "/#webinars", label: "Webinars" },
+    { href: "/free-consultation", label: "Free Consultation" },
+    { href: "/soul-compass", label: "Personality Quiz" },
+    { href: "/workshops", label: "Workshops" },
+    { href: "/webinars", label: "Webinars" },
     { href: "/#get-app", label: "Get the App" },
   ],
 
