@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n/client";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 /**
- * Header: 80px, wordmark centred, language switcher + burger right (store icons left — brief).
+ * Header: 80px, compact brand + controls on mobile; centred wordmark and store icons on wider screens.
  * Transparent + white over a hero photo; white bar once scrolled (see globals.css).
  */
 export function SiteHeader() {
@@ -33,12 +33,12 @@ export function SiteHeader() {
           scrolled && "is-scrolled",
         )}
       >
-        <div className="shell grid h-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
-          <StoreBadges variant="icons" className="justify-self-start" />
-          <SmoothLink href="/" aria-label={t.ui.home} className="justify-self-center">
-            <Logo className="text-[18px] sm:text-[28px] lg:text-[32px]" />
+        <div className="shell grid h-full grid-cols-[minmax(0,1fr)_auto] items-center sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <StoreBadges variant="icons" className="hidden justify-self-start sm:flex" />
+          <SmoothLink href="/" aria-label={t.ui.home} className="min-w-0 justify-self-start sm:justify-self-center">
+            <Logo className="whitespace-nowrap text-[clamp(0.875rem,5vw,1rem)] sm:text-[28px] lg:text-[32px]" />
           </SmoothLink>
-          <div className="flex items-center gap-2.5 justify-self-end sm:gap-4 lg:gap-6">
+          <div className="flex items-center gap-1 justify-self-end sm:gap-4 lg:gap-6">
           <LanguageSwitcher />
           <button
             ref={burger}

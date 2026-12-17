@@ -173,6 +173,204 @@ body:has([data-hero-overlay]) .site-header:not(.is-scrolled) {
   }
 }
 
+.workshop-map {
+  container-type: inline-size;
+}
+.map-route-flow {
+  animation: map-route-flow 32s linear infinite;
+}
+.map-route-flow-slow {
+  animation-duration: 44s;
+}
+@keyframes map-route-flow {
+  to {
+    stroke-dashoffset: -184;
+  }
+}
+
+.webinar-stage-wave {
+  animation: webinar-stage-wave 14s linear infinite;
+}
+.webinar-preview-float {
+  animation: webinar-preview-float 5s ease-in-out infinite;
+}
+.webinar-wavebar {
+  transform-origin: bottom;
+  animation: webinar-wavebar 900ms ease-in-out infinite alternate;
+}
+@keyframes webinar-stage-wave {
+  to {
+    stroke-dashoffset: -112;
+  }
+}
+@keyframes webinar-preview-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+@keyframes webinar-wavebar {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.map-popover {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 220ms ease,
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 220ms;
+}
+.map-marker:hover .map-popover,
+.map-marker:focus-within .map-popover,
+.map-marker[open] .map-popover {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.map-marker .map-popover {
+  width: min(220px, calc(100cqi - 24px));
+  max-height: calc(100cqi - 24px);
+  overflow-y: auto;
+}
+.map-marker-04 .map-popover {
+  left: calc(50% - 24px);
+}
+@media (max-width: 767px) {
+  .map-marker .map-popover {
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+  .map-marker-01 .map-popover {
+    left: 31cqi;
+    top: 12cqi;
+  }
+  .map-marker-02 .map-popover {
+    left: 8cqi;
+    top: -20cqi;
+  }
+  .map-marker-03 .map-popover {
+    left: -16cqi;
+    top: 16cqi;
+  }
+  .map-marker-04 .map-popover {
+    left: -33cqi;
+    top: -19cqi;
+  }
+  .map-marker-05 .map-popover {
+    left: 2cqi;
+    top: 33cqi;
+  }
+  .map-marker:hover .map-popover,
+  .map-marker:focus-within .map-popover,
+  .map-marker[open] .map-popover {
+    transform: translate(-50%, -50%);
+  }
+  .map-marker[open] > summary {
+    z-index: 40;
+  }
+}
+
+.consultation-float {
+  animation: consultation-float 5s ease-in-out infinite;
+}
+.consultation-float-delay {
+  animation-delay: -2.5s;
+}
+@keyframes consultation-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.compass-orbit {
+  transform-origin: center;
+  animation: compass-orbit 36s linear infinite;
+}
+.compass-glow {
+  animation: compass-glow 5s ease-in-out infinite;
+}
+.compass-core-breathe {
+  animation: compass-core-breathe 5s ease-in-out infinite;
+}
+.compass-needle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: compass-needle 6s ease-in-out infinite alternate;
+}
+.compass-beacon {
+  animation: compass-beacon 2.6s ease-in-out infinite;
+}
+.compass-beacon-delay {
+  animation-delay: -1.3s;
+}
+.quiz-compass-container {
+  container-type: inline-size;
+}
+.quiz-compass-core {
+  container-type: inline-size;
+}
+.quiz-compass-icon {
+  width: 34cqw;
+  height: 34cqw;
+}
+.quiz-compass-eyebrow {
+  font-size: clamp(7px, 2.65cqw, 9px);
+  letter-spacing: clamp(0.4px, 0.41cqw, 1.4px);
+  line-height: 1.2;
+}
+.quiz-compass-core .quiz-compass-eyebrow {
+  font-size: clamp(8px, 5.25cqw, 10px);
+  letter-spacing: clamp(0.8px, 1.05cqw, 2px);
+}
+.quiz-compass-title {
+  font-size: clamp(12px, 10.5cqw, 20px);
+  line-height: 1.15;
+}
+.quiz-compass-label {
+  padding: clamp(4px, 2.95cqw, 10px) clamp(7px, 4.1cqw, 14px);
+}
+.quiz-compass-label-title {
+  font-size: clamp(8px, 4.1cqw, 14px);
+  line-height: 1.15;
+}
+.quiz-compass-time {
+  padding: clamp(2px, 1.8cqw, 6px) clamp(3px, 2.35cqw, 8px);
+  font-size: clamp(6px, 2.94cqw, 10px);
+  line-height: 1.2;
+}
+@media (max-width: 639px) {
+  .quiz-compass-label {
+    z-index: 20;
+  }
+}
+@keyframes compass-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes compass-glow {
+  0%, 100% { opacity: 0.4; transform: scale(0.94); }
+  50% { opacity: 0.8; transform: scale(1.06); }
+}
+@keyframes compass-core-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+@keyframes compass-needle {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(18deg); }
+}
+@keyframes compass-beacon {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
 .anim-heartbeat {
   animation: heartbeat 1.8s ease-in-out infinite;
 }

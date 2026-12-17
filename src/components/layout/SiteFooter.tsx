@@ -16,15 +16,15 @@ export function SiteFooter({ lang }: { lang: Locale }) {
     <footer className="relative z-10 overflow-hidden bg-violet pb-[45px] pt-10 text-mist">
       <Bloom className="pointer-events-none absolute -bottom-40 -right-32 w-[420px] text-violet-light/50" />
       <div className="shell relative">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_auto_1fr] md:gap-12">
-          <div>
-            <Logo className="text-[32px]" />
-            <SmoothLink href={FOOTER.cta.href} className="btn mt-6 bg-rose text-ink">
+        <div className="grid min-w-0 gap-10 md:grid-cols-[1.2fr_1fr_auto_1fr] md:gap-12">
+          <div className="min-w-0">
+            <Logo className="text-[clamp(1.375rem,8vw,2rem)]" />
+            <SmoothLink href={FOOTER.cta.href} className="btn mt-6 max-w-full whitespace-normal text-center bg-rose text-ink">
               {FOOTER.cta.label}
             </SmoothLink>
           </div>
 
-          <div id="get-app" className="scroll-mt-24 text-[16px] leading-5">
+          <div id="get-app" className="scroll-mt-24 min-w-0 text-[16px] leading-5">
             <p className="font-bold">{FOOTER.contactTitle}</p>
             <address className="mt-4 not-italic">
               {FOOTER.contact.map((l) => (
@@ -43,7 +43,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           {/* rose rule: vertical on desktop, horizontal on mobile */}
           <div className="h-px w-full bg-rose md:h-auto md:w-px" aria-hidden />
 
-          <div className="grid grid-cols-2 gap-8 text-[14px] leading-5 md:grid-cols-1 lg:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-8 text-[14px] leading-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             <nav aria-label="Footer">
               <ul className="space-y-3">
                 {MENU.filter((m) => m.href !== "/#get-app").map((m) => (
