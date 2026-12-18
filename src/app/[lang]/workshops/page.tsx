@@ -1,11 +1,9 @@
-import { assertLocale } from "@/i18n/server";
+import { assertLocale, getContent } from "@/i18n/server";
 import { buildMetadata } from "@/lib/seo";
 
 const DESTINATIONS = [
   {
     number: "01",
-    title: "Pre-Marriage Guidance",
-    description: "Thoughtful conversations to help couples prepare for a life built together.",
     left: "19%",
     top: "38%",
     popup: "above",
@@ -13,8 +11,6 @@ const DESTINATIONS = [
   },
   {
     number: "02",
-    title: "Communication",
-    description: "Gentle ways to listen deeply, share openly, and feel heard.",
     left: "42%",
     top: "70%",
     popup: "above",
@@ -22,8 +18,6 @@ const DESTINATIONS = [
   },
   {
     number: "03",
-    title: "Understanding Relationships",
-    description: "Explore the needs, patterns, and little moments that shape connection.",
     left: "66%",
     top: "34%",
     popup: "below",
@@ -31,8 +25,6 @@ const DESTINATIONS = [
   },
   {
     number: "04",
-    title: "Family Bonding",
-    description: "Create more space for trust, care, and understanding across generations.",
     left: "83%",
     top: "69%",
     popup: "above",
@@ -40,8 +32,6 @@ const DESTINATIONS = [
   },
   {
     number: "05",
-    title: "Personal Growth",
-    description: "Get to know yourself and grow into the relationships you want to build.",
     left: "48%",
     top: "17%",
     popup: "below",
@@ -49,14 +39,14 @@ const DESTINATIONS = [
   },
 ] as const;
 
-function WorkshopMap() {
+function WorkshopMap({ t }: { t: ReturnType<typeof getContent>["pages"]["workshops"] }) {
   return (
     <div className="workshop-map relative isolate aspect-[1/1] overflow-hidden rounded-[28px] border border-violet/10 bg-lilac shadow-[0_24px_70px_rgba(36,19,47,0.12)] sm:aspect-[1.5/1] sm:rounded-[36px] lg:aspect-[1.65/1]">
       <svg
         viewBox="0 0 1000 620"
         preserveAspectRatio="none"
         role="img"
-        aria-label="Illustrated map with winding paths, gardens, small buildings, and workshop destinations"
+        aria-label={t.mapAria}
         className="absolute inset-0 h-full w-full"
       >
         <defs>
@@ -143,17 +133,17 @@ function WorkshopMap() {
       </svg>
 
       <div className="pointer-events-none absolute left-4 top-4 z-10 rounded-full border border-white/60 bg-mist/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-violet shadow-sm sm:left-6 sm:top-6 sm:px-4 sm:text-xs">
-        A map of ideas, not places
+        {t.mapLabel}
       </div>
 
-      {DESTINATIONS.map((destination) => (
+      {DESTINATIONS.map((destination, index) => (
         <details
           key={destination.number}
           className={`map-marker map-marker-${destination.number} absolute z-20`}
           style={{ left: destination.left, top: destination.top }}
         >
           <summary
-            aria-label={`Preview ${destination.title} workshop theme`}
+            aria-label={`${t.mapMarkerAria} ${t.destinations[index].title} ${t.mapMarkerSuffix}`}
             className={`group relative grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer list-none place-items-center rounded-full border-[3px] border-mist ${destination.marker} text-sm font-bold shadow-[0_5px_16px_rgba(36,19,47,0.28)] transition duration-300 hover:scale-125 hover:bg-rose hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose [&::-webkit-details-marker]:hidden`}
           >
             <span className="absolute inset-0 -z-10 rounded-full bg-rose/65 animate-ping" />
@@ -165,10 +155,10 @@ function WorkshopMap() {
             }`}
           >
             <span className="inline-flex rounded-full bg-rose/25 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-violet">
-              Coming soon
+              {t.comingSoon}
             </span>
-            <h3 className="mt-2 font-display text-base font-bold leading-5">{destination.title}</h3>
-            <p className="mt-1.5 text-xs leading-[18px] text-ink/70">{destination.description}</p>
+            <h3 className="mt-2 font-display text-base font-bold leading-5">{t.destinations[index].title}</h3>
+            <p className="mt-1.5 text-xs leading-[18px] text-ink/70">{t.destinations[index].description}</p>
           </div>
         </details>
       ))}
@@ -178,15 +168,17 @@ function WorkshopMap() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/workshops">) {
   const lang = assertLocale((await params).lang);
+  const t = getContent(lang).pages.workshops;
   return buildMetadata({
-    title: "Upcoming workshops",
-    description: "Explore future Divine Companion workshop themes, from communication and family bonding to personal growth.",
+    title: t.metaTitle,
+    description: t.metaDescription,
     path: `/${lang}/workshops`,
   });
 }
 
 export default async function WorkshopsPage({ params }: PageProps<"/[lang]/workshops">) {
-  assertLocale((await params).lang);
+  const lang = assertLocale((await params).lang);
+  const t = getContent(lang).pages.workshops;
 
   return (
     <main className="overflow-hidden bg-mist pb-20 sm:pb-28">
@@ -194,13 +186,13 @@ export default async function WorkshopsPage({ params }: PageProps<"/[lang]/works
         <div aria-hidden className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border-[40px] border-violet-light/50 sm:-right-8 sm:-top-52 sm:h-[520px] sm:w-[520px]" />
         <div className="shell relative py-14 sm:py-20">
           <p data-reveal className="inline-flex rounded-full border border-mist/20 bg-mist/10 px-4 py-1.5 text-sm font-semibold text-petal">
-            Little gatherings · Big conversations
+            {t.badge}
           </p>
           <h1 data-reveal className="mt-5 max-w-3xl font-display text-[clamp(1.5625rem,10vw,2.625rem)] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[68px]">
-            A little more <span className="text-rose">together</span> is on its way.
+            {t.title}<span className="text-rose">{t.titleAccent}</span>{t.titleEnd}
           </h1>
           <p data-reveal className="mt-5 max-w-2xl text-lg leading-7 text-mist/80 sm:text-xl sm:leading-8">
-            Imagine a welcoming space to learn, share, and grow. Explore the workshop themes we’re dreaming up—each marker is a conversation waiting to happen.
+            {t.intro}
           </p>
         </div>
       </section>
@@ -208,31 +200,31 @@ export default async function WorkshopsPage({ params }: PageProps<"/[lang]/works
       <section aria-labelledby="map-title" className="shell pt-12 sm:pt-16">
         <div className="mb-7 flex flex-col gap-3 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">The idea garden</p>
+            <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">{t.mapEyebrow}</p>
             <h2 data-reveal id="map-title" className="mt-2 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">
-              Pick a path. Find a conversation.
+              {t.mapTitle}
             </h2>
           </div>
           <p data-reveal className="max-w-sm text-sm leading-5 text-ink/65">
-            Hover, focus, or tap a glowing marker to discover a future workshop theme.
+            {t.mapHint}
           </p>
         </div>
 
-        <WorkshopMap />
+        <WorkshopMap t={t} />
         <p className="mt-4 text-center text-xs leading-5 text-ink/55">
-          These are ideas for future workshops, not confirmed venues or event schedules.
+          {t.disclaimer}
         </p>
       </section>
 
       <section className="shell mt-12 sm:mt-16">
         <div data-reveal className="rounded-[28px] bg-blush px-6 py-7 text-center sm:px-10 sm:py-9">
           <p className="font-display text-xl font-semibold text-ink sm:text-2xl">
-            Wherever the path leads, there’s room to grow together.
+            {t.closingTitle}
           </p>
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-ink/70 sm:text-base">
-            We’re shaping thoughtful, welcoming experiences for individuals, couples, and families.{" "}
+            {t.closingBody}{" "}
             <span className="mt-2 inline-block max-w-full whitespace-normal rounded-full border border-violet/10 bg-white/70 px-4 py-1.5 text-center font-semibold text-violet shadow-sm">
-              More details will find their way here when they’re ready.
+              {t.closingPill}
             </span>
           </p>
         </div>

@@ -18,17 +18,21 @@ export function QuizPill() {
   useEffect(() => {
     const hero = document.querySelector("[data-hero-overlay]");
     const footer = document.querySelector("footer");
+    const story = document.querySelector("#how-it-works");
     let pastHero = false;
     let atFooter = false;
+    let atStory = false;
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.target === hero) pastHero = !e.isIntersecting;
         if (e.target === footer) atFooter = e.isIntersecting;
+        if (e.target === story) atStory = e.isIntersecting;
       }
-      setShow(pastHero && !atFooter);
+      setShow(pastHero && !atFooter && !atStory);
     });
     if (hero) io.observe(hero);
     if (footer) io.observe(footer);
+    if (story) io.observe(story);
     return () => io.disconnect();
   }, []);
 

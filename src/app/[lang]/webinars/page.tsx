@@ -1,19 +1,21 @@
 import { SmoothLink } from "@/components/motion/SmoothLink";
 import { Bloom, Petal, Sparkle } from "@/components/illustrations/Shapes";
-import { assertLocale } from "@/i18n/server";
+import { assertLocale, getContent } from "@/i18n/server";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/webinars">) {
   const lang = assertLocale((await params).lang);
+  const t = getContent(lang).pages.webinars;
   return buildMetadata({
-    title: "Relationship webinars",
-    description: "Divine Companion webinars are coming soon. Discover the relationship, communication, and personal growth themes we hope to explore.",
+    title: t.metaTitle,
+    description: t.metaDescription,
     path: `/${lang}/webinars`,
   });
 }
 
 export default async function WebinarsPage({ params }: PageProps<"/[lang]/webinars">) {
-  assertLocale((await params).lang);
+  const lang = assertLocale((await params).lang);
+  const t = getContent(lang).pages.webinars;
 
   return (
     <main className="overflow-hidden bg-mist pb-20 sm:pb-28">
@@ -32,21 +34,21 @@ export default async function WebinarsPage({ params }: PageProps<"/[lang]/webina
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose opacity-70" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose" />
               </span>
-              Webinars · Coming soon
+              {t.badge}
             </p>
             <h1 data-reveal className="mt-6 font-display text-[clamp(1.5625rem,10vw,2.625rem)] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[68px]">
-              Big feelings. <span className="text-rose">Good conversations.</span>
+              {t.title}<span className="text-rose">{t.titleAccent}</span>
             </h1>
             <p data-reveal className="mt-5 max-w-2xl text-lg leading-7 text-mist/80 sm:text-xl sm:leading-8">
-              We’re dreaming up warm, thoughtful online sessions about love, communication, and the relationships that shape us—so you can learn, reflect, and feel understood, wherever you are.
+              {t.intro}
             </p>
             <div data-reveal className="mt-8 min-w-0">
               <a href="#webinar-themes" className="btn max-w-full whitespace-normal px-5 text-center leading-6 bg-rose text-ink">
-                Take a peek at what’s ahead <span aria-hidden>↓</span>
+                {t.peek} <span aria-hidden>↓</span>
               </a>
             </div>
             <p data-reveal className="mt-5 text-sm font-medium text-mist/60">
-              Still in the making. We’ll share updates here when the time is right.
+              {t.finishing}
             </p>
           </div>
 
@@ -62,10 +64,10 @@ export default async function WebinarsPage({ params }: PageProps<"/[lang]/webina
                   </span>
                   <div className="min-w-0">
                     <p className="text-[9px] font-extrabold uppercase tracking-[0.15em] text-violet/55">Divine Companion</p>
-                    <p className="font-display text-sm font-bold leading-4">Webinar room</p>
+                    <p className="font-display text-sm font-bold leading-4">{t.room}</p>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-rose/25 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.1em] text-violet">Preview</span>
+                <span className="shrink-0 rounded-full bg-rose/25 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.1em] text-violet">{t.preview}</span>
               </div>
 
               <div className="relative isolate min-h-[245px] overflow-hidden rounded-[22px] bg-violet px-3 py-5 text-mist sm:px-6">
@@ -80,17 +82,17 @@ export default async function WebinarsPage({ params }: PageProps<"/[lang]/webina
                 <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
                   <span className="inline-flex items-center gap-2 rounded-full bg-mist/15 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.13em] text-mist">
                     <span className="h-1.5 w-1.5 rounded-full bg-rose" />
-                    A little preview
+                    {t.previewEyebrow}
                   </span>
-                  <span className="text-[10px] font-semibold text-mist/65">Listen · Learn · Reflect</span>
+                  <span className="text-[10px] font-semibold text-mist/65">{t.listen}</span>
                 </div>
 
                 <h2 className="relative mt-7 max-w-[13ch] font-display text-[clamp(0.9375rem,5.5vw,1.75rem)] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[32px]">
-                  Real life.<br />
-                  <span className="text-rose">Real conversations.</span>
+                  {t.previewTitle}<br />
+                  <span className="text-rose">{t.previewAccent}</span>
                 </h2>
                 <p className="relative mt-3 max-w-[28ch] text-xs leading-[18px] text-mist/75">
-                  Thoughtful ideas for the relationships that matter most.
+                  {t.previewBody}
                 </p>
 
                 <div className="relative mt-6 flex h-8 items-end gap-1 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-2" aria-hidden>
@@ -101,17 +103,17 @@ export default async function WebinarsPage({ params }: PageProps<"/[lang]/webina
                       style={{ height, animationDelay: `${index * 65}ms` }}
                     />
                   ))}
-                  <span className="ml-2 self-center text-[10px] font-semibold text-mist/70 max-sm:ml-0 max-sm:w-full max-sm:self-auto">A conversation is taking shape</span>
+                  <span className="ml-2 self-center text-[10px] font-semibold text-mist/70 max-sm:ml-0 max-sm:w-full max-sm:self-auto">{t.shaping}</span>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-2 px-2 pb-1 pt-3">
-                <span className="rounded-full bg-lilac px-3 py-1 text-[10px] font-bold text-violet">Love & connection</span>
-                <span className="rounded-full bg-blush px-3 py-1 text-[10px] font-bold text-ink">Family & growth</span>
+                <span className="rounded-full bg-lilac px-3 py-1 text-[10px] font-bold text-violet">{t.love}</span>
+                <span className="rounded-full bg-blush px-3 py-1 text-[10px] font-bold text-ink">{t.family}</span>
               </div>
             </div>
             <span className="absolute -right-1 top-4 rotate-3 rounded-full bg-rose px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink shadow-lg transition-transform duration-500 group-hover/session:rotate-0 group-hover/session:translate-y-1">
-              Coming soon
+              {t.comingSoon}
             </span>
           </div>
         </div>
@@ -119,18 +121,18 @@ export default async function WebinarsPage({ params }: PageProps<"/[lang]/webina
 
       <section id="webinar-themes" aria-labelledby="themes-title" className="shell relative pt-16 sm:pt-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">Ideas worth sharing</p>
+          <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">{t.themesEyebrow}</p>
           <h2 data-reveal id="themes-title" className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-5xl">
-            Every closer connection starts somewhere.
+            {t.themesTitle}
           </h2>
         </div>
 
         <div className="mx-auto mt-8 max-w-4xl text-center sm:mt-10">
           <p data-reveal className="font-display text-[clamp(1rem,5.3vw,1.5rem)] font-medium leading-relaxed tracking-[-0.02em] text-ink/75 sm:text-2xl sm:leading-[1.8]">
-            It can begin with <span className="inline-block rounded-full bg-lilac px-3 py-0.5 text-violet transition-transform duration-300 hover:-translate-y-1">understanding yourself,</span>
-            grow through <span className="inline-block rounded-full bg-blush px-3 py-0.5 text-ink transition-transform duration-300 hover:-translate-y-1">honest conversations,</span>
-            find its rhythm in <span className="inline-block rounded-full bg-[#E4F0E7] px-3 py-0.5 text-[#356B4B] transition-transform duration-300 hover:-translate-y-1">listening with care,</span>
-            and bloom when we make room for one another to grow.
+            {t.themesLine1}<span className="inline-block rounded-full bg-lilac px-3 py-0.5 text-violet transition-transform duration-300 hover:-translate-y-1">{t.understanding}</span>{" "}
+            {t.themesLine2}<span className="inline-block rounded-full bg-blush px-3 py-0.5 text-ink transition-transform duration-300 hover:-translate-y-1">{t.conversations}</span>{" "}
+            {t.themesLine3}<span className="inline-block rounded-full bg-[#E4F0E7] px-3 py-0.5 text-[#356B4B] transition-transform duration-300 hover:-translate-y-1">{t.listening}</span>{" "}
+            {t.themesEnd}
           </p>
         </div>
       </section>
@@ -139,22 +141,22 @@ export default async function WebinarsPage({ params }: PageProps<"/[lang]/webina
         <div data-reveal className="relative overflow-hidden rounded-[32px] bg-lilac px-6 py-10 sm:px-12 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-12">
           <Bloom className="pointer-events-none absolute -right-20 -top-24 w-[300px] text-orchid/70" />
           <div className="relative max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-violet">Until then</p>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-violet">{t.ctaEyebrow}</p>
             <h2 className="mt-3 font-display text-[clamp(1.25rem,7vw,1.875rem)] font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">
-              Keep the conversation going.
+              {t.ctaTitle}
             </h2>
             <p className="mt-3 max-w-xl text-base leading-6 text-ink/70">
-              If something’s on your mind, explore our free first counselling conversation.
+              {t.ctaBody}
             </p>
           </div>
           <div className="relative mt-7 min-w-0 lg:mt-0 lg:shrink-0">
             <SmoothLink href="/free-consultation" className="btn max-w-full whitespace-normal text-center bg-violet text-mist">
-              Explore free consultation <span aria-hidden>→</span>
+              {t.ctaLabel} <span aria-hidden>→</span>
             </SmoothLink>
           </div>
         </div>
         <p className="mt-5 text-center text-xs leading-5 text-ink/50">
-          Webinar themes are ideas in development. There are no confirmed sessions, dates, or registrations yet.
+          {t.disclaimer}
         </p>
       </section>
     </main>
