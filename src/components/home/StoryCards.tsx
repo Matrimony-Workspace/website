@@ -12,7 +12,7 @@ import { useI18n } from "@/i18n/client";
  *   type | fill | fade | pop | rise | spin (data-rot) | fan (data-rot, data-x)
  */
 
-export type StepKey = "account" | "compass" | "call" | "match";
+export type StepKey = "account" | "compass" | "call" | "verification" | "match";
 
 /** Step 4 ("match") uses the scattered finale layout instead — see StorySteps. */
 
@@ -237,6 +237,56 @@ export function StoryCard({ k }: { k: StepKey }) {
           ))}
         </div>
         <Toast>{c.call.done}</Toast>
+      </Card>
+    );
+
+  if (k === "verification")
+    return (
+      <Card className="max-w-[390px]">
+        <div className="flex items-center gap-3">
+          <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-violet text-mist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden>
+              <path d="M12 3 19 6v5c0 4.6-2.9 8.3-7 10-4.1-1.7-7-5.4-7-10V6l7-3Z" />
+              <path d="m8.7 12 2.1 2.1 4.6-4.6" />
+            </svg>
+          </span>
+          <div>
+            <p className="font-display text-[20px] font-semibold leading-6">{c.verification.title}</p>
+            <p className="mt-1 text-[13px] text-ink/55">{c.verification.sub}</p>
+          </div>
+        </div>
+
+        <div className="mt-5 rounded-xl border border-ink/10 bg-mist p-3">
+          <div className="flex items-center gap-3">
+            <Image
+              src={PHOTOS.pArjun}
+              alt=""
+              width={48}
+              height={48}
+              className="h-12 w-12 rounded-full object-cover"
+            />
+            <div className="min-w-0">
+              <p className="font-display text-[16px] font-bold">Ananya Rao</p>
+              <p className="text-[12px] text-ink/55">+91 98765 •••21</p>
+            </div>
+            <span data-a="pop" className="ml-auto grid h-7 w-7 place-items-center rounded-full bg-[#568B68] text-white">
+              <Check className="h-4 w-4" strokeWidth={3} />
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-2 text-[14px]">
+          {[c.verification.identity, c.verification.relationship, c.verification.consent].map((label, i) => (
+            <div key={label} data-a="rise" className="flex items-center justify-between rounded-lg border border-ink/10 px-3 py-2.5">
+              <span>{label}</span>
+              <span className="grid h-5 w-5 place-items-center rounded-full bg-lilac text-violet">
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <Toast>{c.verification.complete}</Toast>
       </Card>
     );
 

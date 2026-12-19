@@ -3,52 +3,12 @@ import { Bloom, Petal, Sparkle } from "@/components/illustrations/Shapes";
 import { assertLocale, getContent } from "@/i18n/server";
 import { buildMetadata } from "@/lib/seo";
 
-const FAQS = [
-  {
-    question: "What is the Soul Compass quiz?",
-    answer:
-      "It’s a guided personality quiz designed to help you reflect on your character, values, and love language in clear, everyday words.",
-  },
-  {
-    question: "Who is it for?",
-    answer:
-      "It’s for anyone who wants to understand themselves better and get clearer about what they value in a relationship.",
-  },
-  {
-    question: "How will it help me?",
-    answer:
-      "Your reflections can help you recognise what matters to you, communicate your needs, and think about the kind of connection that feels right.",
-  },
-  {
-    question: "When will it be available?",
-    answer:
-      "The quiz is still in development. We’ll share an update here when it’s ready; there isn’t a confirmed launch date yet.",
-  },
-];
-
-const BENEFITS = [
-  {
-    number: "01",
-    title: "Know what matters to you",
-    description: "Reflect on your values, personality, and the way you connect.",
-  },
-  {
-    number: "02",
-    title: "Find words for your needs",
-    description: "Build a clearer picture of what helps you feel seen and understood.",
-  },
-  {
-    number: "03",
-    title: "Choose connection with care",
-    description: "Use self-understanding as a thoughtful starting point for relationships.",
-  },
-];
-
 export async function generateMetadata({ params }: PageProps<"/[lang]/soul-compass">) {
   const lang = assertLocale((await params).lang);
+  const t = getContent(lang).pages.compass;
   return buildMetadata({
-    title: "Soul Compass personality quiz",
-    description: "The Soul Compass personality quiz is coming soon. Discover how it can help you understand your values, character, and love language.",
+    title: t.metaTitle,
+    description: t.metaDescription,
     path: `/${lang}/soul-compass`,
   });
 }
@@ -56,6 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/soul-compa
 export default async function SoulCompassPage({ params }: PageProps<"/[lang]/soul-compass">) {
   const lang = assertLocale((await params).lang);
   const { quizBanner } = getContent(lang);
+  const t = getContent(lang).pages.compass;
 
   return (
     <main className="overflow-hidden bg-mist pb-20 sm:pb-28">
@@ -74,10 +35,10 @@ export default async function SoulCompassPage({ params }: PageProps<"/[lang]/sou
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose opacity-70" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose" />
               </span>
-              {quizBanner.badge} · Coming soon
+              {quizBanner.badge} · {t.comingSoon}
             </p>
             <h1 data-reveal className="mt-6 font-display text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[68px]">
-              Know yourself. Find your <span className="text-rose">north.</span>
+              {t.title}<span className="text-rose">{t.titleAccent}</span>
             </h1>
             <p data-reveal className="mt-5 max-w-xl text-lg leading-7 text-mist/80 sm:text-xl sm:leading-8">
               {quizBanner.body}
@@ -90,7 +51,7 @@ export default async function SoulCompassPage({ params }: PageProps<"/[lang]/sou
               ))}
             </div>
             <p data-reveal className="mt-6 text-sm font-medium text-mist/60">
-              We’re putting the finishing touches on it. No launch date just yet.
+              {t.finishing}
             </p>
           </div>
 
@@ -108,25 +69,25 @@ export default async function SoulCompassPage({ params }: PageProps<"/[lang]/sou
                   <path className="compass-needle" d="m49 29-5 15-15 7 5-15 15-7Z" fill="#F2709C" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
                   <circle cx="40" cy="40" r="3" fill="currentColor" />
                 </svg>
-                <p className="quiz-compass-eyebrow mt-1 whitespace-nowrap font-extrabold uppercase text-violet/65">Find your north</p>
-                <p className="quiz-compass-title mt-1 whitespace-nowrap font-display font-bold tracking-[-0.03em]">Soul Compass</p>
+                <p className="quiz-compass-eyebrow mt-1 whitespace-nowrap font-extrabold uppercase text-violet/65">{t.compass.eyebrow}</p>
+                <p className="quiz-compass-title mt-1 whitespace-nowrap font-display font-bold tracking-[-0.03em]">{t.compass.title}</p>
               </div>
             </div>
 
             <div className="quiz-compass-label absolute left-[3%] top-[24%] rounded-2xl border border-white/70 bg-mist text-ink shadow-lg transition duration-500 group-hover/compass:-translate-x-2 group-hover/compass:-rotate-3">
-              <p className="quiz-compass-eyebrow font-bold uppercase text-violet/55">Discover</p>
-              <p className="quiz-compass-label-title font-display font-bold">Your values</p>
+              <p className="quiz-compass-eyebrow font-bold uppercase text-violet/55">{t.compass.discover}</p>
+              <p className="quiz-compass-label-title font-display font-bold">{t.compass.values}</p>
             </div>
             <div className="quiz-compass-label absolute right-[1%] top-[33%] rounded-2xl bg-rose text-ink shadow-lg transition duration-500 group-hover/compass:translate-x-2 group-hover/compass:rotate-3">
-              <p className="quiz-compass-eyebrow font-bold uppercase text-ink/55">Understand</p>
-              <p className="quiz-compass-label-title font-display font-bold">Yourself</p>
+              <p className="quiz-compass-eyebrow font-bold uppercase text-ink/55">{t.compass.understand}</p>
+              <p className="quiz-compass-label-title font-display font-bold">{t.compass.yourself}</p>
             </div>
             <div className="quiz-compass-label absolute bottom-[17%] left-[12%] rounded-2xl border border-white/60 bg-lilac text-ink shadow-lg transition duration-500 group-hover/compass:-translate-x-1 group-hover/compass:translate-y-2">
-              <p className="quiz-compass-eyebrow font-bold uppercase text-violet/55">Explore</p>
-              <p className="quiz-compass-label-title font-display font-bold">Connection</p>
+              <p className="quiz-compass-eyebrow font-bold uppercase text-violet/55">{t.compass.explore}</p>
+              <p className="quiz-compass-label-title font-display font-bold">{t.compass.connection}</p>
             </div>
             <span className="quiz-compass-time absolute bottom-[12%] right-[8%] rounded-full border border-mist/30 bg-violet font-bold text-mist shadow-md transition duration-500 group-hover/compass:translate-y-1">
-              15 min · just for you
+              {t.compass.time}
             </span>
             <span aria-hidden className="compass-beacon absolute left-[28%] top-[13%] h-2.5 w-2.5 rounded-full bg-rose shadow-[0_0_16px_rgba(242,112,156,.8)] transition-transform duration-500 group-hover/compass:scale-150" />
             <span aria-hidden className="compass-beacon compass-beacon-delay absolute bottom-[25%] right-[15%] h-2 w-2 rounded-full bg-petal transition-transform duration-500 group-hover/compass:scale-150" />
@@ -136,14 +97,14 @@ export default async function SoulCompassPage({ params }: PageProps<"/[lang]/sou
 
       <section aria-labelledby="benefits-title" className="shell pt-16 sm:pt-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">A compass for you</p>
+          <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">{t.benefitsEyebrow}</p>
           <h2 data-reveal id="benefits-title" className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-5xl">
-            Self-understanding is a lovely place to start.
+            {t.benefitsTitle}
           </h2>
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-3 sm:mt-14">
-          {BENEFITS.map((benefit, index) => (
+          {t.benefits.map((benefit, index) => (
             <article
               key={benefit.number}
               data-reveal
@@ -158,7 +119,7 @@ export default async function SoulCompassPage({ params }: PageProps<"/[lang]/sou
               </span>
               <div className="relative">
                 <span className={`text-sm font-bold uppercase tracking-[0.14em] ${index === 1 ? "text-rose" : "text-violet/60"}`}>
-                  Benefit {benefit.number}
+                  {t.benefitLabel} {benefit.number}
                 </span>
                 <h3 className="mt-7 max-w-[18ch] font-display text-2xl font-semibold leading-tight tracking-[-0.03em]">
                   {benefit.title}
@@ -175,17 +136,17 @@ export default async function SoulCompassPage({ params }: PageProps<"/[lang]/sou
       <section aria-labelledby="faq-title" className="shell mt-16 sm:mt-24">
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div>
-            <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">Good questions</p>
+            <p data-reveal className="text-sm font-bold uppercase tracking-[0.16em] text-violet">{t.faqEyebrow}</p>
             <h2 data-reveal id="faq-title" className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">
-              A few things you might be wondering.
+              {t.faqTitle}
             </h2>
             <p data-reveal className="mt-4 max-w-md text-base leading-6 text-ink/70">
-              The quiz is on its way. Here’s what you can expect from Soul Compass.
+              {t.faqIntro}
             </p>
           </div>
 
           <div className="space-y-3">
-            {FAQS.map((faq) => (
+            {t.faqs.map((faq) => (
               <details
                 key={faq.question}
                 data-reveal
@@ -210,17 +171,17 @@ export default async function SoulCompassPage({ params }: PageProps<"/[lang]/sou
         <div data-reveal className="relative overflow-hidden rounded-[32px] bg-violet px-6 py-10 text-mist sm:px-12 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <Bloom className="pointer-events-none absolute -right-20 -top-28 w-[280px] text-violet-light/60" />
           <div className="relative max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-petal">While you wait</p>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-petal">{t.ctaEyebrow}</p>
             <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">
-              Your next step can start with a conversation.
+              {t.ctaTitle}
             </h2>
             <p className="mt-3 max-w-xl text-base leading-6 text-mist/75">
-              Talk things through with a counsellor in a free first call.
+              {t.ctaBody}
             </p>
           </div>
           <div className="relative mt-7 w-full sm:w-auto lg:mt-0 lg:shrink-0">
             <SmoothLink href="/free-consultation" className="btn w-full max-w-[320px] whitespace-normal px-4 text-center text-sm leading-5 bg-rose text-ink sm:w-auto sm:whitespace-nowrap sm:px-6 sm:text-lg sm:leading-[27px]">
-              <span className="min-w-0 whitespace-normal sm:whitespace-nowrap">Explore free consultation</span>
+              <span className="min-w-0 whitespace-normal sm:whitespace-nowrap">{t.ctaLabel}</span>
               <span aria-hidden className="shrink-0">→</span>
             </SmoothLink>
           </div>
